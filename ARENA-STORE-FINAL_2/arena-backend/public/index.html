@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARENA — Tienda de Playa | Productos seleccionados para tu verano</title>
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="ARENA Store: productos de playa seleccionados con criterio. Flotadores, sombrillas, sillas y accesorios. Envío gratis desde 40€. Entrega 10-20 días. Devoluciones 30 días.">
+<meta name="keywords" content="tienda playa, flotadores, sombrillas playa, sillas playa, accesorios verano, comprar online, España">
+<meta name="author" content="ARENA Store">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E0E0C">
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arenastore.es/">
+<meta property="og:title" content="ARENA — Tienda de Playa | Todo para tu verano">
+<meta property="og:description" content="Productos de playa seleccionados. Flotadores, sombrillas, sillas y accesorios. Envío gratis desde 40€ a toda España.">
+<meta property="og:image" content="https://arenastore.es/img/og-cover.jpg">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="ARENA Store">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arenastore_es">
+<meta name="twitter:title" content="ARENA — Tienda de Playa">
+<meta name="twitter:description" content="Productos de playa seleccionados. Envío gratis desde 40€.">
+<meta name="twitter:image" content="https://arenastore.es/img/og-cover.jpg">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://arenastore.es/">
+
+<!-- Favicon (placeholder SVG) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏖</text></svg>">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "ARENA Store",
+  "url": "https://arenastore.es",
+  "description": "Tienda online de productos de playa seleccionados. Enviamos a toda España.",
+  "email": "hola@arenastore.es",
+  "areaServed": {"@type": "Country", "name": "España"},
+  "currenciesAccepted": "EUR",
+  "paymentAccepted": "PayPal, Stripe, Bizum, Apple Pay",
+  "priceRange": "€",
+  "sameAs": []
+}
+</script>
+
+<style>
+/* ─── VARIABLES ─── */
+:root{
+  --ink:#0E0E0C;--ink2:#2A2A26;--stone:#6B6B60;--bone:#F2EDE4;
+  --cream:#FAF8F4;--sand:#E8DFD0;--tc:#C4633A;--gold:#B8975A;
+  --border:rgba(14,14,12,0.1);--bmd:rgba(14,14,12,0.18);
+  --radius:2px;
+  --shadow:0 4px 24px rgba(14,14,12,0.08);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none;}
+
+/* ─── FOCUS ACCESIBILIDAD ─── */
+:focus-visible{outline:2px solid var(--tc);outline-offset:3px;}
+
+/* ─── CURSOR PERSONALIZADO ─── */
+.cursor{width:8px;height:8px;background:var(--tc);border-radius:50%;position:fixed;top:0;left:0;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);transition:opacity .2s;}
+.cursor-ring{width:32px;height:32px;border:1px solid var(--tc);border-radius:50%;position:fixed;top:0;left:0;z-index:9998;pointer-events:none;transform:translate(-50%,-50%);transition:left .08s,top .08s,width .25s,height .25s,opacity .2s;opacity:.6;}
+.cursor-ring.h{width:50px;height:50px;border-color:var(--gold);opacity:1;}
+@media(hover:none){.cursor,.cursor-ring{display:none;}}
+
+/* ─── ANNOUNCE BAR ─── */
+.abar{background:var(--ink);color:rgba(255,255,255,.7);text-align:center;padding:.65rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;}
+.abar strong{color:var(--gold);font-weight:600;}
+.abar-close{background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;float:right;padding:0 .5rem;font-size:1rem;line-height:1;margin-top:-.1rem;}
+.abar-close:hover{color:white;}
+
+/* ─── NAV ─── */
+nav{position:sticky;top:0;z-index:500;background:rgba(250,248,244,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 3rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;}
+.nav-left{display:flex;gap:2.5rem;}
+.nav-left a{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--stone);text-decoration:none;transition:color .2s;position:relative;}
+.nav-left a::after{content:'';position:absolute;bottom:-2px;left:0;right:100%;height:1px;background:var(--tc);transition:right .3s;}
+.nav-left a:hover::after{right:0;}
+.nav-left a:hover{color:var(--ink);}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2rem;letter-spacing:.3em;text-decoration:none;color:var(--ink);text-transform:uppercase;}
+.brand em{font-style:italic;color:var(--tc);}
+.nav-right{display:flex;gap:2rem;align-items:center;justify-content:flex-end;}
+.nav-link{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--stone);text-decoration:none;cursor:none;transition:color .2s;}
+.nav-link:hover{color:var(--ink);}
+.cart-btn{display:flex;align-items:center;gap:.5rem;background:none;border:none;font-family:'Outfit',sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--stone);cursor:none;transition:color .2s;padding:0;}
+.cart-btn:hover{color:var(--ink);}
+.cpill{background:var(--tc);color:white;border-radius:20px;padding:.1rem .5rem;font-size:.65rem;font-weight:600;display:none;}
+.cpill.show{display:block;}
+
+/* HAMBURGER MÓVIL */
+.hamburger{display:none;background:none;border:none;cursor:none;flex-direction:column;gap:5px;padding:4px;width:36px;}
+.hamburger span{display:block;height:1px;background:var(--ink);transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* MENÚ MÓVIL */
+.mobile-menu{position:fixed;inset:0;top:68px;background:rgba(250,248,244,.99);z-index:490;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(20px);}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--ink);text-decoration:none;letter-spacing:.1em;transition:color .2s;}
+.mobile-menu a:hover{color:var(--tc);}
+
+/* ─── HERO ─── */
+.hero{min-height:calc(100vh - 100px);display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:0 auto;padding:0 3rem;gap:3rem;align-items:center;}
+.hero-left{padding:4rem 0;display:flex;flex-direction:column;justify-content:center;}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:2rem;}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold);}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(4.5rem,7vw,7.5rem);line-height:.92;letter-spacing:-.01em;margin-bottom:2.5rem;}
+.hero h1 em{font-style:italic;color:var(--tc);display:block;}
+.hero-sub{font-size:1rem;color:var(--stone);line-height:1.8;max-width:400px;margin-bottom:3rem;font-weight:300;border-left:2px solid var(--tc);padding-left:1.2rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem;}
+.btn{font-family:'Outfit',sans-serif;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:500;padding:.95rem 2.4rem;text-decoration:none;transition:all .25s;cursor:none;display:inline-block;}
+.btn-dark{background:var(--ink);color:white;border:1px solid var(--ink);}
+.btn-dark:hover{background:var(--tc);border-color:var(--tc);}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--bmd);}
+.btn-outline:hover{border-color:var(--ink);background:var(--ink);color:white;}
+
+/* Stats */
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);}
+.hstat{padding:1.2rem 1rem;text-align:center;border-right:1px solid var(--border);}
+.hstat:last-child{border-right:none;}
+.hstat-n{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--tc);display:block;line-height:1;margin-bottom:.3rem;}
+.hstat-l{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);}
+
+/* Hero mosaico */
+.hero-right{height:calc(100vh - 100px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.8rem;padding:2rem 0;}
+.hero-tile{position:relative;overflow:hidden;background:var(--bone);cursor:none;}
+.hero-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.hero-tile:hover img{transform:scale(1.06);}
+.hero-tile-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(14,14,12,.7));padding:2.5rem 1rem 1rem;color:white;}
+.hero-tile-label p{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:.15rem;}
+.hero-tile-label strong{font-size:.9rem;font-weight:400;}
+.hero-tile.tall{grid-row:span 2;}
+
+/* ─── TICKER ─── */
+.ticker{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:.9rem 0;background:var(--ink);}
+.ticker-track{display:flex;white-space:nowrap;animation:tick 35s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tick{to{transform:translateX(-50%);}}
+.t-item{display:inline-flex;align-items:center;gap:2rem;padding:0 2.5rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.t-dot{width:3px;height:3px;background:var(--gold);border-radius:50%;}
+
+/* ─── PRODUCTOS ─── */
+.section{max-width:1400px;margin:0 auto;padding:5rem 3rem;}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.sec-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;font-weight:500;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:300;}
+.sec-title em{font-style:italic;color:var(--tc);}
+
+/* Filtros */
+.filters{display:flex;gap:0;margin-bottom:2.5rem;border:1px solid var(--border);width:fit-content;flex-wrap:wrap;}
+.fbtn{font-family:'Outfit',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;padding:.65rem 1.5rem;background:transparent;border:none;border-right:1px solid var(--border);color:var(--stone);cursor:none;transition:all .2s;}
+.fbtn:last-child{border-right:none;}
+.fbtn.active,.fbtn:hover{background:var(--ink);color:white;}
+
+/* Grid productos */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.pcard{background:var(--cream);position:relative;overflow:hidden;transition:background .2s;}
+.pcard:hover{background:#fff;}
+.pmedia{aspect-ratio:3/4;background:var(--bone);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.pmedia img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.pcard:hover .pmedia img{transform:scale(1.05);}
+
+/* Skeleton loader */
+.skel{background:linear-gradient(90deg,var(--bone) 25%,var(--sand) 50%,var(--bone) 75%);background-size:200% 100%;animation:skel-load 1.4s infinite;}
+@keyframes skel-load{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.pcard.loading .pmedia{animation:skel-load 1.4s infinite;background-size:200% 100%;background:linear-gradient(90deg,var(--bone) 25%,var(--sand) 50%,var(--bone) 75%);}
+.pcard.loading .pinfo{opacity:.3;}
+
+.pbadge{position:absolute;top:1rem;left:1rem;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;}
+.bn{background:var(--ink);color:white;}
+.bh{background:var(--gold);color:var(--ink);}
+.pquick{position:absolute;bottom:-44px;left:0;right:0;background:rgba(14,14,12,.9);color:white;text-align:center;padding:.85rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:bottom .3s cubic-bezier(.4,0,.2,1);cursor:none;border:none;width:100%;font-family:'Outfit',sans-serif;}
+.pquick:hover{background:rgba(196,99,58,.95);}
+.pcard:hover .pquick{bottom:0;}
+.pwish{position:absolute;top:1rem;right:1rem;background:rgba(250,248,244,.92);border:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:none;transition:all .2s;opacity:0;}
+.pcard:hover .pwish,.pwish.on{opacity:1;}
+.pwish:hover{transform:scale(1.1);background:white;}
+.pinfo{padding:1.2rem;}
+.pcat{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:.3rem;}
+.pname{font-size:.88rem;font-weight:400;margin-bottom:.5rem;line-height:1.4;}
+.pprice{font-size:.95rem;font-weight:500;color:var(--ink);}
+.pprice-orig{font-size:.8rem;text-decoration:line-through;color:var(--stone);margin-left:.4rem;}
+
+/* ─── EDITORIAL ─── */
+.editorial{background:var(--ink);padding:6rem 3rem;}
+.ed-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.ed-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;font-weight:500;display:flex;align-items:center;gap:1rem;}
+.ed-label::before{content:'';width:28px;height:1px;background:var(--gold);}
+.editorial h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,4vw,4rem);font-weight:300;color:white;line-height:1.05;margin-bottom:1.5rem;}
+.editorial h2 em{font-style:italic;color:var(--tc);}
+.editorial p{color:rgba(255,255,255,.5);font-size:.88rem;line-height:1.9;margin-bottom:1.4rem;}
+.ed-visual{aspect-ratio:4/5;overflow:hidden;position:relative;}
+.ed-visual img{width:100%;height:100%;object-fit:cover;}
+.ed-tag{position:absolute;bottom:1.5rem;left:1.5rem;background:var(--tc);color:white;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;font-weight:500;}
+
+/* ─── ENVÍO ─── */
+.ship-strip{background:var(--bone);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem;}
+.ship-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.ship-item{display:flex;gap:1.2rem;align-items:flex-start;}
+.ship-ico{font-size:1.6rem;flex-shrink:0;}
+.ship-title{font-size:.85rem;font-weight:500;margin-bottom:.25rem;}
+.ship-desc{font-size:.78rem;color:var(--stone);line-height:1.65;}
+
+/* ─── PAGO ─── */
+.pay-strip{background:var(--sand);padding:2.2rem 3rem;border-bottom:1px solid var(--border);}
+.pay-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+.pay-text p{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:.3rem;}
+.pay-text strong{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;}
+.pay-methods{display:flex;gap:.7rem;flex-wrap:wrap;}
+.pchip{background:white;border:1px solid var(--border);padding:.55rem 1.1rem;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:.4rem;border-radius:3px;}
+.pchip.pp{color:#003087;}.pchip.st{color:#6772E5;}.pchip.bz{color:#00B587;}
+
+/* ─── CONFIANZA ─── */
+.trust{max-width:1400px;margin:0 auto;padding:0 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-left:1px solid var(--border);border-right:1px solid var(--border);}
+.titem{background:var(--cream);padding:2rem 1.5rem;text-align:center;}
+.ticon{font-size:1.5rem;margin-bottom:.8rem;display:block;}
+.ttitle{font-size:.82rem;font-weight:500;margin-bottom:.3rem;}
+.tdesc{font-size:.76rem;color:var(--stone);line-height:1.6;}
+
+/* ─── NEWSLETTER ─── */
+.newsletter{background:var(--sand);padding:6rem 3rem;text-align:center;}
+.nl-inner{max-width:500px;margin:0 auto;}
+.nl-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;display:block;margin-bottom:.8rem;}
+.nl-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,2.8rem);font-weight:300;margin-bottom:.8rem;}
+.nl-title em{font-style:italic;color:var(--tc);}
+.nl-sub{font-size:.88rem;color:var(--stone);margin-bottom:2rem;line-height:1.7;}
+.nl-form{display:flex;max-width:380px;margin:0 auto;}
+.nl-form input{flex:1;font-family:'Outfit',sans-serif;font-size:.85rem;padding:.85rem 1.2rem;border:1px solid var(--bmd);border-right:none;background:white;color:var(--ink);outline:none;transition:border-color .2s;}
+.nl-form input:focus{border-color:var(--tc);}
+.nl-form input.error{border-color:#e53935;}
+.nl-form button{font-family:'Outfit',sans-serif;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:.85rem 1.4rem;background:var(--ink);color:white;border:1px solid var(--ink);cursor:none;transition:background .2s;white-space:nowrap;}
+.nl-form button:hover{background:var(--tc);border-color:var(--tc);}
+.nl-fine{font-size:.68rem;color:var(--stone);margin-top:.8rem;}
+.nl-success{font-size:.82rem;color:var(--tc);margin-top:.8rem;display:none;}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);color:rgba(255,255,255,.5);padding:4.5rem 3rem 2.5rem;}
+.ft-inner{max-width:1400px;margin:0 auto;}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:2rem;}
+.ft-brand{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;letter-spacing:.25em;color:white;display:block;margin-bottom:1rem;}
+.ft-brand em{font-style:italic;color:var(--tc);}
+.ft-about{font-size:.82rem;line-height:1.8;max-width:260px;}
+.ft-col h4{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:500;margin-bottom:1.2rem;}
+.ft-col ul{list-style:none;}
+.ft-col ul li{margin-bottom:.7rem;}
+.ft-col ul a{font-size:.82rem;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s;}
+.ft-col ul a:hover{color:white;}
+.socials{display:flex;gap:.8rem;margin-top:1.4rem;}
+.soc{width:36px;height:36px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:rgba(255,255,255,.45);text-decoration:none;transition:all .2s;font-weight:600;}
+.soc:hover{border-color:var(--tc);color:var(--tc);}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.ft-bot p{font-size:.7rem;}
+.ft-legal{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.ft-legal a{font-size:.7rem;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;}
+.ft-legal a:hover{color:rgba(255,255,255,.7);}
+
+/* ─── CARRITO DRAWER ─── */
+.overlay{position:fixed;inset:0;background:rgba(14,14,12,.5);z-index:800;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--cream);z-index:900;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.cart-drawer.open{transform:translateX(0);}
+.dhead{padding:1.8rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.dhead h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;letter-spacing:.1em;text-transform:uppercase;}
+.dclose{background:none;border:none;cursor:none;color:var(--stone);font-size:1.1rem;transition:color .2s;padding:.3rem;}
+.dclose:hover{color:var(--tc);}
+.dbody{flex:1;overflow-y:auto;padding:1.5rem 2rem;}
+.cempty{text-align:center;padding:4rem 1rem;color:var(--stone);}
+.cempty span{font-size:3rem;display:block;margin-bottom:1rem;}
+.cempty p{font-size:.88rem;}
+.citem{display:flex;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.cimg{width:72px;height:90px;flex-shrink:0;overflow:hidden;background:var(--bone);}
+.cimg img{width:100%;height:100%;object-fit:cover;}
+.cinfo{flex:1;}
+.cname{font-size:.88rem;font-weight:400;margin-bottom:.2rem;line-height:1.4;}
+.cprice{font-size:.82rem;color:var(--tc);font-weight:500;margin-bottom:.7rem;}
+.cqty{display:flex;align-items:center;gap:.6rem;}
+.cqbtn{width:26px;height:26px;border:1px solid var(--bmd);background:none;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:.9rem;}
+.cqbtn:hover{background:var(--ink);color:white;border-color:var(--ink);}
+.cqn{font-size:.82rem;min-width:18px;text-align:center;}
+.crem{background:none;border:none;cursor:none;color:var(--stone);font-size:1rem;transition:color .2s;}
+.crem:hover{color:var(--tc);}
+.dfoot{padding:1.5rem 2rem;border-top:1px solid var(--border);background:var(--bone);}
+.drow{display:flex;justify-content:space-between;font-size:.82rem;color:var(--stone);margin-bottom:.4rem;}
+.drow.tot{font-size:1rem;color:var(--ink);font-weight:500;padding-top:.6rem;border-top:1px solid var(--border);margin-top:.4rem;}
+.drow.tot span:last-child{color:var(--tc);font-size:1.1rem;}
+.pay-opts-lbl{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:.9rem 0 .5rem;}
+.pchips-row{display:flex;gap:.4rem;flex-wrap:wrap;}
+.pcs{background:white;border:1px solid var(--border);padding:.3rem .65rem;font-size:.7rem;font-weight:600;color:var(--stone);border-radius:2px;cursor:none;transition:all .2s;}
+.pcs.sel,.pcs:hover{border-color:var(--tc);color:var(--tc);}
+.pcs.pp.sel{color:#003087;border-color:#003087;}
+.pcs.st.sel{color:#6772E5;border-color:#6772E5;}
+.pcs.bz.sel{color:#00B587;border-color:#00B587;}
+.btn-co{display:block;width:100%;background:var(--ink);color:white;border:none;padding:1rem;font-family:'Outfit',sans-serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;cursor:none;transition:background .2s;margin-top:1rem;}
+.btn-co:hover{background:var(--tc);}
+.btn-co:disabled{opacity:.5;pointer-events:none;}
+
+/* ─── CHECKOUT MODAL ─── */
+.modal-ov{position:fixed;inset:0;background:rgba(14,14,12,.75);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--cream);width:min(560px,100%);max-height:92vh;overflow-y:auto;}
+.mhead{padding:1.8rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--cream);z-index:1;}
+.mhead h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;letter-spacing:.08em;}
+.mbody{padding:2rem;}
+.msteps{display:flex;margin-bottom:2rem;border-bottom:1px solid var(--border);}
+.mstep{flex:1;text-align:center;padding:.8rem 0;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px;}
+.mstep.active{color:var(--tc);border-bottom-color:var(--tc);}
+.mstep.done{color:var(--ink);}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.fg.full{grid-template-columns:1fr;}
+.fgrp{display:flex;flex-direction:column;gap:.4rem;}
+.fgrp label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:500;}
+.fgrp input,.fgrp select{font-family:'Outfit',sans-serif;font-size:.88rem;padding:.75rem .9rem;border:1px solid var(--bmd);background:white;color:var(--ink);outline:none;transition:border-color .2s;border-radius:0;}
+.fgrp input:focus,.fgrp select:focus{border-color:var(--tc);}
+.fgrp input.err,.fgrp select.err{border-color:#e53935;}
+.ferr{font-size:.68rem;color:#e53935;margin-top:.2rem;}
+.fsec{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;margin-bottom:1rem;margin-top:.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.pmsel{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.5rem;}
+.pmbtn{padding:.8rem;border:1px solid var(--bmd);background:white;cursor:none;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:.3rem;}
+.pmbtn .pmn{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--stone);}
+.pmbtn .pmi{font-size:1.3rem;}
+.pmbtn.active{border-color:var(--tc);background:rgba(196,99,58,.04);}
+.pmbtn.active .pmn{color:var(--tc);}
+.pbtnrow{display:flex;gap:.8rem;margin-top:1.5rem;}
+.bp{flex:1;font-family:'Outfit',sans-serif;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:.95rem;cursor:none;border:none;transition:all .2s;}
+.bp-p{background:var(--ink);color:white;}.bp-p:hover{background:var(--tc);}
+.bp-g{background:none;color:var(--stone);border:1px solid var(--bmd);}.bp-g:hover{border-color:var(--ink);color:var(--ink);}
+.sscreen{text-align:center;padding:3rem 2rem;display:none;}
+.sscreen.show{display:block;}
+
+/* ── CUPÓN ── */
+.coupon-box{display:flex;gap:0;margin-bottom:1.2rem;}
+.coupon-box input{flex:1;font-family:'Outfit',sans-serif;font-size:.85rem;padding:.75rem .9rem;border:1px solid var(--bmd);border-right:none;background:white;color:var(--ink);outline:none;text-transform:uppercase;letter-spacing:.1em;transition:border-color .2s;}
+.coupon-box input:focus{border-color:var(--tc);}
+.coupon-box input.applied{border-color:var(--tc);background:rgba(196,99,58,.04);}
+.coupon-apply{font-family:'Outfit',sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:.75rem 1.2rem;background:var(--ink);color:white;border:none;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.coupon-apply:hover{background:var(--tc);}
+.coupon-msg{font-size:.78rem;margin-bottom:.8rem;padding:.5rem .8rem;}
+.coupon-msg.ok{background:rgba(46,125,50,.08);color:#2E7D32;border-left:2px solid #2E7D32;}
+.coupon-msg.err{background:rgba(198,40,40,.08);color:#C62828;border-left:2px solid #C62828;}
+.coupon-msg{display:none;}
+.coupon-msg.show{display:block;}
+.discount-row{display:flex;justify-content:space-between;font-size:.82rem;color:#2E7D32;margin-bottom:.4rem;}
+.sicon{font-size:3.5rem;margin-bottom:1.5rem;display:block;}
+.sscreen h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:.8rem;}
+.sscreen p{color:var(--stone);font-size:.88rem;line-height:1.7;}
+.sorder{background:var(--bone);padding:1rem;margin:1.5rem 0;font-size:.82rem;}
+.sorder strong{color:var(--tc);font-size:1rem;}
+
+/* ─── TOAST ─── */
+/* ── RESEÑAS ── */
+.reviews-section{padding:1.2rem;border-top:1px solid var(--border);background:var(--bone);}
+.rev-summary{display:flex;align-items:center;gap:1.2rem;margin-bottom:.8rem;}
+.rev-avg{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--tc);line-height:1;}
+.rev-stars{color:var(--gold);font-size:.9rem;letter-spacing:.05em;}
+.rev-count{font-size:.7rem;color:var(--stone);margin-top:.1rem;}
+.rev-list{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.rev-list.open{max-height:600px;overflow-y:auto;}
+.rev-item{padding:.8rem 0;border-bottom:1px solid var(--border);}
+.rev-item:last-child{border-bottom:none;}
+.rev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem;}
+.rev-name{font-size:.78rem;font-weight:500;}
+.rev-date{font-size:.68rem;color:var(--stone);}
+.rev-rating{color:var(--gold);font-size:.8rem;}
+.rev-title{font-size:.82rem;font-weight:500;margin-bottom:.2rem;}
+.rev-body{font-size:.78rem;color:var(--stone);line-height:1.6;}
+.rev-verified{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tc);margin-top:.3rem;}
+.rev-toggle{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);background:none;border:none;cursor:pointer;padding:0;font-family:'Outfit',sans-serif;transition:color .2s;}
+.rev-toggle:hover{color:var(--tc);}
+.rev-empty{font-size:.78rem;color:var(--stone);font-style:italic;}
+.star-bar{display:flex;align-items:center;gap:.4rem;margin-bottom:.15rem;}
+.star-bar-label{font-size:.65rem;color:var(--stone);width:12px;}
+.star-bar-track{flex:1;height:4px;background:var(--sand);border-radius:2px;overflow:hidden;}
+.star-bar-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s;}
+.star-bar-count{font-size:.65rem;color:var(--stone);width:20px;text-align:right;}
+
+.toast{position:fixed;bottom:2.5rem;right:2.5rem;background:var(--ink);color:white;padding:1rem 1.6rem;font-size:.8rem;z-index:1100;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.4,0,.2,1);max-width:300px;line-height:1.5;border-left:3px solid var(--tc);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ─── COOKIE BANNER ─── */
+.cookie-bar{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:rgba(255,255,255,.75);z-index:1200;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;border-top:2px solid var(--tc);transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
+.cookie-bar.show{transform:translateY(0);}
+.cookie-text{font-size:.78rem;line-height:1.6;flex:1;min-width:200px;}
+.cookie-text a{color:var(--gold);text-decoration:underline;}
+.cookie-btns{display:flex;gap:.7rem;flex-wrap:wrap;}
+.cookie-btn{font-family:'Outfit',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:.6rem 1.2rem;border:none;cursor:pointer;transition:all .2s;}
+.cookie-btn.accept{background:var(--tc);color:white;}
+.cookie-btn.accept:hover{background:var(--gold);}
+.cookie-btn.reject{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);}
+.cookie-btn.reject:hover{border-color:rgba(255,255,255,.5);color:white;}
+
+/* ─── ANIMACIONES SCROLL ─── */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-up:nth-child(2){transition-delay:.1s;}
+.fade-up:nth-child(3){transition-delay:.2s;}
+.fade-up:nth-child(4){transition-delay:.3s;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .pgrid{grid-template-columns:repeat(3,1fr);}
+  .trust{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:900px){
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:3rem;}
+  .hero-right{height:60vw;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;}
+  .hero-tile.tall{grid-row:span 1;}
+  .nav-inner{padding:0 1.5rem;}
+  .nav-left{display:none;}
+  .hamburger{display:flex;}
+  .btn{cursor:pointer;}
+  .fbtn,.cart-btn,.pquick,.pwish,.dclose,.cqbtn,.crem,.btn-co,.bp,.pmbtn,.pcs,.cookie-btn,.nl-form button{cursor:pointer;}
+  .section{padding:3rem 1.5rem;}
+  .editorial{padding:4rem 1.5rem;}
+  .ed-inner{grid-template-columns:1fr;}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2rem;}
+  .ship-inner{grid-template-columns:1fr;}
+  .pgrid{grid-template-columns:repeat(2,1fr);}
+  .pay-strip{padding:2rem 1.5rem;}
+  .ship-strip{padding:2.5rem 1.5rem;}
+  .newsletter{padding:4rem 1.5rem;}
+  footer{padding:3rem 1.5rem 2rem;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+  .trust{grid-template-columns:1fr;}
+  .fg{grid-template-columns:1fr;}
+  .hero h1{font-size:3.5rem;}
+  .hero-right{height:80vw;}
+  .cookie-bar{padding:1rem;}
+  .cookie-btns{width:100%;}
+  .cookie-btn{flex:1;text-align:center;}
+  .toast{bottom:1rem;right:1rem;left:1rem;max-width:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor personalizado -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ─── COOKIE BANNER (RGPD) ─── -->
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Política de cookies">
+  <p class="cookie-text">
+    Usamos cookies propias y de terceros para mejorar tu experiencia. Al continuar navegando, aceptas nuestra
+    <a href="#" onclick="return false">política de cookies</a> y
+    <a href="#" onclick="return false">política de privacidad</a>.
+  </p>
+  <div class="cookie-btns">
+    <button class="cookie-btn reject" onclick="rejectCookies()">Solo esenciales</button>
+    <button class="cookie-btn accept" onclick="acceptCookies()">Aceptar todas</button>
+  </div>
+</div>
+
+<!-- ─── ANNOUNCE BAR ─── -->
+<div class="abar" id="announceBar">
+  Envío gratis en pedidos superiores a <strong>40€</strong> · Entrega 10-20 días · Devoluciones 30 días
+  <button class="abar-close" onclick="document.getElementById('announceBar').style.display='none'" aria-label="Cerrar aviso">×</button>
+</div>
+
+<!-- ─── NAV ─── -->
+<nav role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="#productos">Colección</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="brand" href="#" aria-label="ARENA Store - inicio">AR<em>E</em>NA</a>
+    <div class="nav-right">
+      <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <button class="cart-btn" onclick="openCart()" aria-label="Abrir cesta de compra">
+        Cesta <span class="cpill" id="cartPill" aria-live="polite">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Menú móvil -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#productos" onclick="closeMobileMenu()">Colección</a>
+  <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section aria-label="Portada">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Colección Verano 2025</div>
+      <h1>Todo para<em>tu verano.</em></h1>
+      <p class="hero-sub">
+        Productos de playa seleccionados con criterio. Calidad real, precios directos. Enviamos a toda España.
+      </p>
+      <div class="hero-actions">
+        <a href="#productos" class="btn btn-dark">Ver colección</a>
+        <a href="#nosotros" class="btn btn-outline">Nuestra historia</a>
+      </div>
+      <div class="hero-stats" aria-label="Datos destacados">
+        <div class="hstat"><span class="hstat-n">+1.2k</span><span class="hstat-l">Clientes</span></div>
+        <div class="hstat"><span class="hstat-n">4.9★</span><span class="hstat-l">Valoración</span></div>
+        <div class="hstat"><span class="hstat-n">10-20d</span><span class="hstat-l">Entrega</span></div>
+        <div class="hstat"><span class="hstat-n">30d</span><span class="hstat-l">Devolución</span></div>
+      </div>
+    </div>
+    <div class="hero-right" id="heroTiles" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ─── PRODUCTOS ─── -->
+<section class="section" id="productos" aria-label="Catálogo de productos">
+  <div class="sec-head">
+    <div>
+      <p class="sec-label">SS25 — Catálogo completo</p>
+      <h2 class="sec-title">Nuestros <em>Productos</em></h2>
+    </div>
+  </div>
+  <div class="filters" id="filterBar" role="group" aria-label="Filtrar por categoría"></div>
+  <div class="pgrid" id="productsGrid" role="list"></div>
+</section>
+
+<!-- ─── EDITORIAL ─── -->
+<div class="editorial" id="nosotros">
+  <div class="ed-inner">
+    <div>
+      <div class="ed-label">Nuestra historia</div>
+      <h2>El verano<br>merece lo<em>mejor.</em></h2>
+      <p>ARENA nace con una idea simple: que no tengas que buscar durante horas para encontrar buenos productos de playa a buen precio. Todo lo que vendemos lo elegimos con criterio.</p>
+      <p>Enviamos a toda España en 10-20 días. Si no estás satisfecho, te devolvemos el dinero en 30 días sin preguntas.</p>
+      <a href="#productos" class="btn btn-dark" style="border-color:rgba(255,255,255,.2);margin-top:.5rem;">Ver colección</a>
+    </div>
+    <div class="ed-visual" id="edVisual"></div>
+  </div>
+</div>
+
+<!-- ─── ENVÍO ─── -->
+<div class="ship-strip">
+  <div class="ship-inner">
+    <div class="ship-item fade-up">
+      <span class="ship-ico" aria-hidden="true">🚚</span>
+      <div>
+        <p class="ship-title">Envío a toda España</p>
+        <p class="ship-desc">Entrega en 10-20 días desde el proveedor. Gratis en pedidos superiores a 40€. Resto de pedidos: 4,95€.</p>
+      </div>
+    </div>
+    <div class="ship-item fade-up">
+      <span class="ship-ico" aria-hidden="true">↩</span>
+      <div>
+        <p class="ship-title">Devoluciones 30 días</p>
+        <p class="ship-desc">Aceptamos devoluciones durante 30 días desde la recepción. Escríbenos a hola@arenastore.es.</p>
+      </div>
+    </div>
+    <div class="ship-item fade-up">
+      <span class="ship-ico" aria-hidden="true">📦</span>
+      <div>
+        <p class="ship-title">Seguimiento incluido</p>
+        <p class="ship-desc">Recibirás un email con número de seguimiento del proveedor en cuanto salga tu pedido.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PAGO ─── -->
+<div class="pay-strip">
+  <div class="pay-inner">
+    <div class="pay-text">
+      <p>Métodos de pago aceptados</p>
+      <strong>Pago 100% seguro y encriptado</strong>
+    </div>
+    <div class="pay-methods" aria-label="Métodos de pago">
+      <div class="pchip pp">🅿 PayPal</div>
+      <div class="pchip st">💳 Stripe</div>
+      <div class="pchip bz">📱 Bizum</div>
+      <div class="pchip">🍎 Apple Pay</div>
+      <div class="pchip">💳 Visa / Mastercard</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONFIANZA ─── -->
+<div>
+  <div class="trust">
+    <div class="titem fade-up"><span class="ticon" aria-hidden="true">🚚</span><p class="ttitle">Envío 10-20 días</p><p class="tdesc">A toda España. Gratis desde 40€.</p></div>
+    <div class="titem fade-up"><span class="ticon" aria-hidden="true">↩</span><p class="ttitle">30 días de devolución</p><p class="tdesc">Sin preguntas. Te devolvemos el dinero.</p></div>
+    <div class="titem fade-up"><span class="ticon" aria-hidden="true">🔒</span><p class="ttitle">Pago seguro</p><p class="tdesc">SSL 256-bit. Transacciones encriptadas.</p></div>
+    <div class="titem fade-up"><span class="ticon" aria-hidden="true">📞</span><p class="ttitle">Atención al cliente</p><p class="tdesc">Respuesta en menos de 24h por email.</p></div>
+  </div>
+</div>
+
+<!-- ─── NEWSLETTER ─── -->
+<div class="newsletter">
+  <div class="nl-inner">
+    <span class="nl-label">Newsletter</span>
+    <h2 class="nl-title">Nuevos productos,<em>primero tú.</em></h2>
+    <p class="nl-sub">Ofertas exclusivas, nuevas llegadas y descuentos para suscriptores.</p>
+    <div class="nl-form" role="form" aria-label="Suscripción a newsletter">
+      <label for="emailInput" class="sr-only">Tu email</label>
+      <input type="email" placeholder="tu@email.com" id="emailInput" autocomplete="email">
+      <button onclick="subscribeNL()" type="button">Suscribirme</button>
+    </div>
+    <p class="nl-fine">Sin spam. Datos protegidos según RGPD.</p>
+    <p class="nl-success" id="nlSuccess" aria-live="polite">✓ ¡Suscripción confirmada! Bienvenido a ARENA.</p>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer id="contacto">
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div>
+        <span class="ft-brand">AR<em>E</em>NA</span>
+        <p class="ft-about">Productos de playa seleccionados. Enviamos a toda España. Calidad garantizada o te devolvemos el dinero.</p>
+        <div class="socials" aria-label="Redes sociales">
+          <a class="soc" href="#" onclick="return false" title="TikTok" aria-label="TikTok">TK</a>
+          <a class="soc" href="#" onclick="return false" title="Instagram" aria-label="Instagram">IG</a>
+          <a class="soc" href="#" onclick="return false" title="Pinterest" aria-label="Pinterest">PT</a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#productos">Nuevas llegadas</a></li>
+          <li><a href="#productos">Flotadores</a></li>
+          <li><a href="#productos">Sombrillas</a></li>
+          <li><a href="#productos">Accesorios</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#contacto">Envíos y entregas</a></li>
+          <li><a href="#contacto">Devoluciones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#contacto">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="mailto:hola@arenastore.es">hola@arenastore.es</a></li>
+          <li><a href="#" onclick="return false">Aviso legal</a></li>
+          <li><a href="#" onclick="return false">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <p>© <span id="footerYear"></span> ARENA Store — Todos los derechos reservados</p>
+      <div class="ft-legal">
+        <a href="#" onclick="return false">Privacidad</a>
+        <a href="#" onclick="return false">Aviso legal</a>
+        <a href="#" onclick="return false">Cookies</a>
+        <a href="#" onclick="return false">Condiciones de venta</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── OVERLAY ─── -->
+<div class="overlay" id="overlay" onclick="closeCart()" aria-hidden="true"></div>
+
+<!-- ─── CARRITO DRAWER ─── -->
+<div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Cesta de compra">
+  <div class="dhead">
+    <h3>Tu Cesta</h3>
+    <button class="dclose" onclick="closeCart()" aria-label="Cerrar cesta">✕</button>
+  </div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfoot">
+    <div id="drawerTotals"></div>
+    <p class="pay-opts-lbl">Método de pago</p>
+    <div class="pchips-row" id="payChips" role="group" aria-label="Método de pago"></div>
+    <button class="btn-co" id="checkoutBtn" onclick="openCheckout()">Proceder al pago →</button>
+  </div>
+</div>
+
+<!-- ─── CHECKOUT MODAL ─── -->
+<div class="modal-ov" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Finalizar compra">
+  <div class="modal">
+    <div class="mhead">
+      <h3>Finalizar compra</h3>
+      <button class="dclose" onclick="closeCheckout()" aria-label="Cerrar checkout">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="msteps" role="tablist">
+        <div class="mstep active" id="s1t" role="tab">1. Datos</div>
+        <div class="mstep" id="s2t" role="tab">2. Envío</div>
+        <div class="mstep" id="s3t" role="tab">3. Pago</div>
+      </div>
+
+      <!-- PASO 1: Datos de contacto -->
+      <div id="s1">
+        <div class="fsec">Datos de contacto</div>
+        <div class="fg">
+          <div class="fgrp">
+            <label for="f-nombre">Nombre</label>
+            <input type="text" id="f-nombre" placeholder="Ana" autocomplete="given-name">
+            <span class="ferr" id="e-nombre"></span>
+          </div>
+          <div class="fgrp">
+            <label for="f-apellidos">Apellidos</label>
+            <input type="text" id="f-apellidos" placeholder="García" autocomplete="family-name">
+            <span class="ferr" id="e-apellidos"></span>
+          </div>
+        </div>
+        <div class="fg full">
+          <div class="fgrp">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" placeholder="ana@email.com" autocomplete="email">
+            <span class="ferr" id="e-email"></span>
+          </div>
+        </div>
+        <div class="fg full">
+          <div class="fgrp">
+            <label for="f-tel">Teléfono</label>
+            <input type="tel" id="f-tel" placeholder="+34 600 000 000" autocomplete="tel">
+            <span class="ferr" id="e-tel"></span>
+          </div>
+        </div>
+        <div class="pbtnrow">
+          <button class="bp bp-g" onclick="closeCheckout()">Cancelar</button>
+          <button class="bp bp-p" onclick="validateStep1()">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- PASO 2: Envío -->
+      <div id="s2" style="display:none">
+        <div class="fsec">Dirección de envío</div>
+        <div class="fg full">
+          <div class="fgrp">
+            <label for="f-dir">Dirección</label>
+            <input type="text" id="f-dir" placeholder="Calle Mayor, 1" autocomplete="street-address">
+            <span class="ferr" id="e-dir"></span>
+          </div>
+        </div>
+        <div class="fg">
+          <div class="fgrp">
+            <label for="f-ciudad">Ciudad</label>
+            <input type="text" id="f-ciudad" placeholder="Madrid" autocomplete="address-level2">
+            <span class="ferr" id="e-ciudad"></span>
+          </div>
+          <div class="fgrp">
+            <label for="f-cp">Código postal</label>
+            <input type="text" id="f-cp" placeholder="28001" maxlength="5" autocomplete="postal-code">
+            <span class="ferr" id="e-cp"></span>
+          </div>
+        </div>
+        <div class="fg full">
+          <div class="fgrp">
+            <label for="f-prov">Provincia</label>
+            <select id="f-prov" autocomplete="address-level1">
+              <option value="">Selecciona provincia</option>
+              <option>Álava</option><option>Albacete</option><option>Alicante</option>
+              <option>Almería</option><option>Asturias</option><option>Ávila</option>
+              <option>Badajoz</option><option>Barcelona</option><option>Burgos</option>
+              <option>Cáceres</option><option>Cádiz</option><option>Cantabria</option>
+              <option>Castellón</option><option>Ciudad Real</option><option>Córdoba</option>
+              <option>Cuenca</option><option>Girona</option><option>Granada</option>
+              <option>Guadalajara</option><option>Guipúzcoa</option><option>Huelva</option>
+              <option>Huesca</option><option>Illes Balears</option><option>Jaén</option>
+              <option>La Coruña</option><option>La Rioja</option><option>Las Palmas</option>
+              <option>León</option><option>Lleida</option><option>Lugo</option>
+              <option>Madrid</option><option>Málaga</option><option>Murcia</option>
+              <option>Navarra</option><option>Ourense</option><option>Palencia</option>
+              <option>Pontevedra</option><option>Salamanca</option><option>Santa Cruz de Tenerife</option>
+              <option>Segovia</option><option>Sevilla</option><option>Soria</option>
+              <option>Tarragona</option><option>Teruel</option><option>Toledo</option>
+              <option>Valencia</option><option>Valladolid</option><option>Vizcaya</option>
+              <option>Zamora</option><option>Zaragoza</option>
+            </select>
+            <span class="ferr" id="e-prov"></span>
+          </div>
+        </div>
+        <div class="pbtnrow">
+          <button class="bp bp-g" onclick="goStep(1)">← Atrás</button>
+          <button class="bp bp-p" onclick="validateStep2()">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- PASO 3: Pago -->
+      <div id="s3" style="display:none">
+        <div class="fsec" style="margin-bottom:.8rem">¿Tienes un cupón?</div>
+        <div class="coupon-box">
+          <input type="text" id="couponInput" placeholder="ARENA5" maxlength="30" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')applyCoupon()">
+          <button class="coupon-apply" onclick="applyCoupon()" id="couponBtn">Aplicar</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg"></div>
+        <div class="fsec">Método de pago</div>
+        <div class="pmsel" role="group" aria-label="Método de pago">
+          <button class="pmbtn active" onclick="selPM(this,'paypal')" aria-pressed="true"><span class="pmi" aria-hidden="true">🅿</span><span class="pmn">PayPal</span></button>
+          <button class="pmbtn" onclick="selPM(this,'stripe')" aria-pressed="false"><span class="pmi" aria-hidden="true">💳</span><span class="pmn">Tarjeta</span></button>
+          <button class="pmbtn" onclick="selPM(this,'bizum')" aria-pressed="false"><span class="pmi" aria-hidden="true">📱</span><span class="pmn">Bizum</span></button>
+        </div>
+        <div id="f-paypal">
+          <p style="font-size:.82rem;color:var(--stone);line-height:1.7;background:var(--bone);padding:1rem;border-left:3px solid #003087;">
+            Serás redirigido de forma segura a PayPal para completar el pago.
+          </p>
+        </div>
+        <div id="f-stripe" style="display:none">
+          <div class="fg full">
+            <div class="fgrp">
+              <label for="f-card">Número de tarjeta</label>
+              <input type="text" id="f-card" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number" inputmode="numeric">
+            </div>
+          </div>
+          <div class="fg">
+            <div class="fgrp">
+              <label for="f-exp">Caducidad</label>
+              <input type="text" id="f-exp" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp">
+            </div>
+            <div class="fgrp">
+              <label for="f-cvv">CVV</label>
+              <input type="text" id="f-cvv" placeholder="123" maxlength="3" autocomplete="cc-csc" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+        <div id="f-bizum" style="display:none">
+          <div class="fg full">
+            <div class="fgrp">
+              <label for="f-bizum-tel">Teléfono Bizum</label>
+              <input type="tel" id="f-bizum-tel" placeholder="+34 600 000 000" autocomplete="tel">
+            </div>
+          </div>
+          <p style="font-size:.78rem;color:var(--stone);margin-top:.5rem;">Recibirás un SMS de confirmación en tu móvil.</p>
+        </div>
+        <div id="orderSum" style="margin:1.5rem 0;padding:1rem;background:var(--bone);font-size:.82rem;"></div>
+        <div class="pbtnrow">
+          <button class="bp bp-g" onclick="goStep(2)">← Atrás</button>
+          <button class="bp bp-p" onclick="confirmOrder()" id="confirmBtn">Confirmar pago</button>
+        </div>
+      </div>
+
+      <!-- PANTALLA DE ÉXITO -->
+      <div class="sscreen" id="successScreen" role="alert">
+        <span class="sicon" aria-hidden="true">✓</span>
+        <h2>¡Pedido confirmado!</h2>
+        <p>Gracias por tu compra en ARENA. Recibirás un email de confirmación en breve.</p>
+        <div class="sorder">Pedido: <strong id="orderNum">#AR-00000</strong></div>
+        <p>Entrega estimada: 10-20 días hábiles.</p>
+        <button class="bp bp-p" style="margin-top:2rem;width:100%" onclick="closeCheckout();closeCart();">Seguir comprando</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Estilos accesibilidad -->
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style>
+
+<script>
+/* ─── CURSOR ─── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+if(window.matchMedia('(hover:hover)').matches) {
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    ring.style.left = mx + 'px'; ring.style.top = my + 'px';
+  });
+  document.querySelectorAll('a,button,.pcard,.fbtn,.hero-tile').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('h'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('h'));
+  });
+}
+
+/* ─── AÑO FOOTER ─── */
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+/* ─── MENÚ MÓVIL ─── */
+function toggleMobileMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  const open = btn.classList.toggle('open');
+  menu.classList.toggle('open', open);
+  menu.setAttribute('aria-hidden', !open);
+  btn.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('mobileMenu').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+/* ─── TICKER ─── */
+const tmsgs = ['Envío gratis desde 40€','Devoluciones 30 días','Entrega 10-20 días','Pago seguro SSL','Nueva colección SS25','PayPal · Stripe · Bizum','Solo España','Atención en 24h'];
+document.getElementById('tickerTrack').innerHTML = [...tmsgs,...tmsgs,...tmsgs,...tmsgs].map(m => `<span class="t-item">${m}<span class="t-dot"></span></span>`).join('');
+
+/* ─── PRODUCTOS ─── */
+// Fallback local (la API carga los productos reales)
+const products = [
+  {id:1, name:'Set Silla Playa con Sombrilla — Amarillo y Verde', cat:'sillas',    price:27.99, img:'img/silla-amarilla-verde.png', badge:'new', wish:false},
+  {id:2, name:'Set Silla Doble con Sombrilla y Nevera Portátil',  cat:'sillas',    price:49.99, img:'img/silla-doble-azul.png',    badge:'hot', wish:false},
+  {id:3, name:'Bolso de Playa Ganchillo — Natural',               cat:'accesorios',price:14.99, img:'img/bolso-playa.png',         badge:'',    wish:false},
+  {id:4, name:'Parasol de Playa Rayas Azul con Funda',            cat:'sombrillas',price:21.99, img:'img/parasol-rayas.png',       badge:'new', wish:false},
+];
+
+/* Hero tiles */
+const heroTiles = document.getElementById('heroTiles');
+const tilesData = [
+  {img:'img/silla-amarilla-verde.png', label:'Sillas de Playa',  name:'Desde 27,99€', tall:true},
+  {img:'img/parasol-rayas.png',        label:'Sombrillas',        name:'Desde 21,99€', tall:false},
+  {img:'img/bolso-playa.png',          label:'Accesorios',        name:'Desde 14,99€', tall:false},
+];
+heroTiles.innerHTML = tilesData.map(t => `
+  <div class="hero-tile${t.tall?' tall':''}">
+    <img src="${t.img}" alt="${t.label}" loading="eager" onerror="this.parentNode.style.background='var(--sand)'">
+    <div class="hero-tile-label"><p>${t.label}</p><strong>${t.name}</strong></div>
+  </div>`).join('') + `
+  <div class="hero-tile">
+    <img src="img/silla-doble-azul.png" alt="Silla doble con nevera" loading="eager" onerror="this.parentNode.style.background='var(--sand)'">
+    <div class="hero-tile-label"><p>Sets Completos</p><strong>Desde 49,99€</strong></div>
+  </div>`;
+
+/* Editorial */
+document.getElementById('edVisual').innerHTML = `
+  <img src="img/bolso-playa.png" alt="Bolso de playa ARENA — colección SS25" loading="lazy" onerror="this.style.display='none'">
+  <div class="ed-tag">Verano · SS25</div>`;
+
+/* ─── API ─── */
+const API = '/api';
+
+/* Filtros */
+let cart = [], activeFilt = 'all', selPay = 'paypal';
+let allProducts = []; // productos desde la API
+const cats = ['all','sillas','sombrillas','accesorios'];
+const catL = {all:'Todo',sillas:'Sillas',sombrillas:'Sombrillas',accesorios:'Accesorios'};
+
+document.getElementById('filterBar').innerHTML = cats.map(c =>
+  `<button class="fbtn${c==='all'?' active':''}" onclick="applyFilter(this,'${c}')" aria-pressed="${c==='all'}">${catL[c]}</button>`
+).join('');
+
+function applyFilter(btn, f) {
+  document.querySelectorAll('.fbtn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed','true');
+  activeFilt = f;
+  renderProducts();
+}
+
+/* Carga productos desde la API */
+async function loadProducts() {
+  try {
+    const res  = await fetch(`${API}/products`);
+    const data = await res.json();
+    if (data.ok) {
+      allProducts = data.products.map(p => ({
+        id:    p.id,
+        name:  p.name,
+        cat:   p.category,
+        price: parseFloat(p.price),
+        img:   p.image_url || '',
+        badge: p.badge || '',
+        stock: p.stock,
+        wish:  false,
+      }));
+      renderProducts();
+    }
+  } catch (err) {
+    // Fallback a productos locales si la API no responde (ej: desarrollo sin servidor)
+    console.warn('API no disponible, usando productos locales');
+    allProducts = products; // array local definido arriba
+    renderProducts();
+  }
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const list = activeFilt === 'all' ? allProducts : allProducts.filter(p => p.cat === activeFilt);
+  if (!list.length) {
+    grid.innerHTML = '<div style="padding:4rem;text-align:center;color:var(--stone);grid-column:1/-1">Próximamente.</div>';
+    return;
+  }
+  const bmap = {new:'Nuevo', hot:'🔥 Top'};
+  grid.innerHTML = list.map(p => `
+    <div class="pcard" role="listitem">
+      <div class="pmedia">
+        ${p.badge ? `<span class="pbadge ${p.badge==='hot'?'bh':'bn'}">${bmap[p.badge]||p.badge}</span>` : ''}
+        ${p.stock <= 5 && p.stock > 0 ? `<span class="pbadge" style="top:auto;bottom:3.5rem;left:1rem;background:var(--tc);color:white">Últimas ${p.stock}</span>` : ''}
+        <button class="pwish${p.wish?' on':''}" onclick="toggleWish(event,${p.id})" aria-label="${p.wish?'Quitar de favoritos':'Añadir a favoritos'}" aria-pressed="${p.wish}">${p.wish?'♥':'♡'}</button>
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentNode.style.background='var(--sand)';this.style.display='none'">
+        <button class="pquick" onclick="addToCart(event,${p.id})" ${p.stock===0?'disabled style="background:rgba(107,107,96,.6);bottom:0"':''}>
+          ${p.stock===0 ? 'Sin stock' : '+ Añadir a la cesta'}
+        </button>
+      </div>
+      <div class="pinfo">
+        <p class="pcat">${catL[p.cat]}</p>
+        <p class="pname">${p.name}</p>
+        <div style="display:flex;align-items:center;gap:.5rem;margin:.3rem 0">
+          <span style="color:var(--gold);font-size:.8rem" id="stars-${p.id}"></span>
+          <span style="font-size:.68rem;color:var(--stone)" id="revcount-${p.id}"></span>
+        </div>
+        <span class="pprice">${p.price.toFixed(2).replace('.',',')}€</span>
+      </div>
+      <div class="reviews-section" id="revs-${p.id}">
+        <div class="rev-empty">Sé el primero en valorar este producto</div>
+      </div>
+    </div>`).join('');
+}
+
+/* Carga reseñas de todos los productos visibles */
+async function loadAllReviews() {
+  for (const p of allProducts) {
+    try {
+      const res  = await fetch(`/api/reviews?product_id=${p.id}`);
+      const data = await res.json();
+      if (!data.ok) continue;
+      const s    = data.stats;
+      const avg  = parseFloat(s.average || 0);
+      const total = parseInt(s.total || 0);
+
+      // Mini estrella en la tarjeta
+      const starsEl = document.getElementById('stars-'+p.id);
+      const countEl = document.getElementById('revcount-'+p.id);
+      if (starsEl && total > 0) {
+        starsEl.textContent = '★'.repeat(Math.round(avg)) + '☆'.repeat(5-Math.round(avg));
+        countEl.textContent = `(${total})`;
+      }
+
+      // Sección de reseñas expandible
+      const revSection = document.getElementById('revs-'+p.id);
+      if (!revSection) continue;
+
+      if (!total) {
+        revSection.innerHTML = '<div class="rev-empty">Sé el primero en valorar</div>';
+        continue;
+      }
+
+      const bars = [5,4,3,2,1].map(n => {
+        const count = parseInt(s[['five','four','three','two','one'][5-n]] || 0);
+        const pct   = total > 0 ? Math.round(count/total*100) : 0;
+        return `<div class="star-bar">
+          <span class="star-bar-label">${n}</span>
+          <div class="star-bar-track"><div class="star-bar-fill" style="width:${pct}%"></div></div>
+          <span class="star-bar-count">${count}</span>
+        </div>`;
+      }).join('');
+
+      const reviewsHtml = data.reviews.slice(0,3).map(r => `
+        <div class="rev-item">
+          <div class="rev-head">
+            <span class="rev-name">${r.customer_name}</span>
+            <span class="rev-date">${new Date(r.created_at).toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'})}</span>
+          </div>
+          <div class="rev-rating">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+          ${r.title ? `<div class="rev-title">${r.title}</div>` : ''}
+          ${r.body  ? `<div class="rev-body">${r.body}</div>` : ''}
+          ${r.verified ? '<div class="rev-verified">✓ Compra verificada</div>' : ''}
+        </div>`).join('');
+
+      revSection.innerHTML = `
+        <div class="rev-summary">
+          <div>
+            <div class="rev-avg">${avg.toFixed(1)}</div>
+            <div class="rev-stars">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</div>
+            <div class="rev-count">${total} reseña${total!==1?'s':''}</div>
+          </div>
+          <div style="flex:1">${bars}</div>
+        </div>
+        <div class="rev-list${total>0?' open':''}" id="rev-list-${p.id}">
+          ${reviewsHtml}
+        </div>
+        ${total>3?`<button class="rev-toggle" onclick="toggleRevList(${p.id},${total})" id="rev-btn-${p.id}">Ver todas las reseñas (${total})</button>`:''}`;
+    } catch(e) { /* silencioso */ }
+  }
+}
+
+async function toggleRevList(pid, total) {
+  const list = document.getElementById('rev-list-'+pid);
+  const btn  = document.getElementById('rev-btn-'+pid);
+  if (list.classList.contains('open')) {
+    list.classList.remove('open');
+    if(btn) btn.textContent = `Ver todas las reseñas (${total})`;
+  } else {
+    list.classList.add('open');
+    if(btn) btn.textContent = 'Ocultar reseñas';
+  }
+}
+
+function toggleWish(e, id) {
+  e.stopPropagation();
+  const p = allProducts.find(x => x.id === id);
+  p.wish = !p.wish;
+  renderProducts();
+  showToast(p.wish ? '♥ Guardado en favoritos' : 'Eliminado de favoritos');
+}
+
+function addToCart(e, id) {
+  e.stopPropagation();
+  const p = allProducts.find(x => x.id === id);
+  if (!p || p.stock === 0) return;
+  const ex = cart.find(x => x.id === id);
+  const currentQty = ex ? ex.qty : 0;
+  if (currentQty >= p.stock) { showToast("No hay más stock disponible"); return; }
+  if (ex) ex.qty++;
+  else cart.push({...p, qty:1});
+  updateCart();
+  showToast("✓ Añadido · " + p.name.split("—")[0].trim());
+}
+
+function removeCart(id) { cart = cart.filter(x => x.id !== id); updateCart(); }
+function changeQty(id, d) {
+  const it = cart.find(x => x.id === id);
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) removeCart(id);
+  else updateCart();
+}
+
+function updateCart() {
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  const pill = document.getElementById('cartPill');
+  pill.textContent = count;
+  pill.className = 'cpill' + (count > 0 ? ' show' : '');
+
+  const body = document.getElementById('cartBody');
+  if (!cart.length) {
+    body.innerHTML = `<div class="cempty"><span aria-hidden="true">🛒</span><p>Tu cesta está vacía</p></div>`;
+  } else {
+    body.innerHTML = cart.map(c => `
+      <div class="citem">
+        <div class="cimg"><img src="${c.img}" alt="${c.name}" onerror="this.parentNode.style.background='var(--bone)';this.style.display='none'"></div>
+        <div class="cinfo">
+          <p class="cname">${c.name}</p>
+          <p class="cprice">${(c.price*c.qty).toFixed(2).replace('.',',')}€</p>
+          <div class="cqty">
+            <button class="cqbtn" onclick="changeQty(${c.id},-1)" aria-label="Reducir cantidad">−</button>
+            <span class="cqn" aria-label="Cantidad: ${c.qty}">${c.qty}</span>
+            <button class="cqbtn" onclick="changeQty(${c.id},1)" aria-label="Aumentar cantidad">+</button>
+          </div>
+        </div>
+        <button class="crem" onclick="removeCart(${c.id})" aria-label="Eliminar ${c.name}">✕</button>
+      </div>`).join('');
+  }
+
+  const ship = total >= 40 ? 0 : 4.95;
+  document.getElementById('drawerTotals').innerHTML = `
+    <div class="drow"><span>Subtotal</span><span>${total.toFixed(2).replace('.',',')}€</span></div>
+    <div class="drow"><span>Envío</span><span>${ship===0?'<span style="color:var(--tc)">Gratis ✓</span>':ship.toFixed(2).replace('.',',')+'€'}</span></div>
+    <div class="drow tot"><span>Total</span><span>${(total+ship).toFixed(2).replace('.',',')}€</span></div>`;
+
+  document.getElementById('payChips').innerHTML = [
+    {id:'paypal',l:'PayPal',c:'pp'},
+    {id:'stripe',l:'Tarjeta',c:'st'},
+    {id:'bizum',l:'Bizum',c:'bz'},
+    {id:'apple',l:'Apple Pay',c:''},
+  ].map(m => `<div class="pcs ${m.c}${selPay===m.id?' sel':''}" onclick="selCartPay('${m.id}')" role="radio" aria-checked="${selPay===m.id}" tabindex="0">${m.l}</div>`).join('');
+
+  document.getElementById('checkoutBtn').disabled = !cart.length;
+}
+
+function selCartPay(id) { selPay = id; updateCart(); }
+
+function openCart() {
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ─── CHECKOUT ─── */
+function openCheckout() {
+  if (!cart.length) return;
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  goStep(1);
+  updateOrderSum();
+}
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.getElementById('successScreen').classList.remove('show');
+  ['s1','s2','s3'].forEach(i => {
+    const el = document.getElementById(i);
+    if(el) el.style.display = i==='s1' ? '' : 'none';
+  });
+  document.body.style.overflow = '';
+}
+
+function goStep(n) {
+  [1,2,3].forEach(i => {
+    const el = document.getElementById('s'+i);
+    if(el) el.style.display = i===n ? 'block' : 'none';
+    const t = document.getElementById('s'+i+'t');
+    if(t) t.className = 'mstep' + (i===n?' active': i<n?' done':'');
+  });
+  if (n === 3) updateOrderSum();
+}
+
+function updateOrderSum() {
+  const subtotal  = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const discount  = _coupon ? _coupon.discount : 0;
+  const afterDisc = Math.max(0, subtotal - discount);
+  const ship      = afterDisc >= 40 ? 0 : 4.95;
+  const total     = afterDisc + ship;
+  const el = document.getElementById('orderSum');
+  if (!el) return;
+  el.innerHTML = `
+    <strong style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);">Resumen del pedido</strong>
+    <div style="margin-top:.6rem">
+      ${cart.map(c => `<div style="display:flex;justify-content:space-between;margin-top:.3rem;font-size:.8rem"><span>${c.name.split('—')[0].trim()} ×${c.qty}</span><span>${(c.price*c.qty).toFixed(2).replace('.',',')}€</span></div>`).join('')}
+    </div>
+    ${discount > 0 ? `
+    <div style="display:flex;justify-content:space-between;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--border)">
+      <span style="font-size:.78rem;color:#2E7D32">Cupón ${_coupon.code}</span>
+      <span style="font-size:.78rem;color:#2E7D32">−${discount.toFixed(2).replace('.',',')}€</span>
+    </div>` : ''}
+    <div style="display:flex;justify-content:space-between;margin-top:.6rem;${discount===0?'padding-top:.6rem;border-top:1px solid var(--border);':''}">
+      <span style="font-size:.78rem;color:var(--stone)">Envío</span>
+      <span style="font-size:.78rem;color:${ship===0?'var(--tc)':'var(--ink)'}">${ship===0?'Gratis ✓':ship.toFixed(2).replace('.',',')+'€'}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:.4rem;font-weight:500">
+      <span>Total</span>
+      <span style="color:var(--tc);font-size:1rem">${total.toFixed(2).replace('.',',')}€</span>
+    </div>`;
+}
+
+function selPM(btn, method) {
+  document.querySelectorAll('.pmbtn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed','true');
+  selPay = method;
+  ['paypal','stripe','bizum'].forEach(m => {
+    document.getElementById('f-'+m).style.display = m === method ? 'block' : 'none';
+  });
+}
+
+/* ─── VALIDACIÓN FORMULARIOS ─── */
+function setErr(id, msg) {
+  const el = document.getElementById(id);
+  const errEl = document.getElementById('e-'+id.replace('f-',''));
+  if(el) el.classList.toggle('err', !!msg);
+  if(errEl) errEl.textContent = msg || '';
+  return !!msg;
+}
+
+function validateStep1() {
+  let ok = true;
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const apellidos = document.getElementById('f-apellidos').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  if(!nombre) { setErr('f-nombre', 'Campo obligatorio'); ok=false; } else setErr('f-nombre','');
+  if(!apellidos) { setErr('f-apellidos', 'Campo obligatorio'); ok=false; } else setErr('f-apellidos','');
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('f-email', 'Email no válido'); ok=false; } else setErr('f-email','');
+  if(!tel || tel.replace(/\s/g,'').length < 9) { setErr('f-tel', 'Teléfono no válido'); ok=false; } else setErr('f-tel','');
+  if(ok) goStep(2);
+}
+
+function validateStep2() {
+  let ok = true;
+  const dir = document.getElementById('f-dir').value.trim();
+  const ciudad = document.getElementById('f-ciudad').value.trim();
+  const cp = document.getElementById('f-cp').value.trim();
+  const prov = document.getElementById('f-prov').value;
+  if(!dir) { setErr('f-dir','Campo obligatorio'); ok=false; } else setErr('f-dir','');
+  if(!ciudad) { setErr('f-ciudad','Campo obligatorio'); ok=false; } else setErr('f-ciudad','');
+  if(!cp || !/^\d{5}$/.test(cp)) { setErr('f-cp','CP no válido (5 dígitos)'); ok=false; } else setErr('f-cp','');
+  if(!prov) { setErr('f-prov','Selecciona provincia'); ok=false; } else setErr('f-prov','');
+  if(ok) goStep(3);
+}
+
+/* Datos del cliente guardados entre pasos */
+let _customerData = {};
+let _shippingData = {};
+let _coupon = null; // { coupon_id, code, discount, type, value }
+
+/* Sobreescribir validateStep1/2 para guardar datos */
+const _origValidateStep1 = validateStep1;
+function validateStep1() {
+  const nombre    = document.getElementById('f-nombre').value.trim();
+  const apellidos = document.getElementById('f-apellidos').value.trim();
+  const email     = document.getElementById('f-email').value.trim();
+  const tel       = document.getElementById('f-tel').value.trim();
+  let ok = true;
+  if(!nombre)    { setErr('f-nombre','Campo obligatorio'); ok=false; } else setErr('f-nombre','');
+  if(!apellidos) { setErr('f-apellidos','Campo obligatorio'); ok=false; } else setErr('f-apellidos','');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('f-email','Email no válido'); ok=false; } else setErr('f-email','');
+  if(!tel||tel.replace(/\s/g,'').length<9) { setErr('f-tel','Teléfono no válido'); ok=false; } else setErr('f-tel','');
+  if(ok) {
+    _customerData = { name: nombre+' '+apellidos, email, phone: tel };
+    goStep(2);
+  }
+}
+function validateStep2() {
+  const dir    = document.getElementById('f-dir').value.trim();
+  const ciudad = document.getElementById('f-ciudad').value.trim();
+  const cp     = document.getElementById('f-cp').value.trim();
+  const prov   = document.getElementById('f-prov').value;
+  let ok = true;
+  if(!dir)   { setErr('f-dir','Campo obligatorio'); ok=false; } else setErr('f-dir','');
+  if(!ciudad){ setErr('f-ciudad','Campo obligatorio'); ok=false; } else setErr('f-ciudad','');
+  if(!cp||!/^\d{5}$/.test(cp)) { setErr('f-cp','CP no válido (5 dígitos)'); ok=false; } else setErr('f-cp','');
+  if(!prov)  { setErr('f-prov','Selecciona provincia'); ok=false; } else setErr('f-prov','');
+  if(ok) {
+    _shippingData = { address: dir, city: ciudad, postal_code: cp, province: prov };
+    goStep(3);
+  }
+}
+
+/* ─── CUPÓN ─── */
+async function applyCoupon() {
+  const input = document.getElementById('couponInput');
+  const msg   = document.getElementById('couponMsg');
+  const btn   = document.getElementById('couponBtn');
+  const code  = input.value.trim();
+  if (!code) return;
+
+  // Si ya hay cupón aplicado, quitarlo
+  if (_coupon && _coupon.code === code) {
+    _coupon = null;
+    input.value = '';
+    input.classList.remove('applied');
+    msg.className = 'coupon-msg';
+    btn.textContent = 'Aplicar';
+    updateOrderSum();
+    return;
+  }
+
+  btn.textContent = '...';
+  btn.disabled = true;
+  try {
+    const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const email    = _customerData.email || '';
+    const res  = await fetch(`${API}/coupons/validate`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ code, cart_total: subtotal, email }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      _coupon = data;
+      input.classList.add('applied');
+      msg.textContent  = data.message;
+      msg.className    = 'coupon-msg ok show';
+      btn.textContent  = 'Quitar';
+      btn.disabled     = false;
+      updateOrderSum();
+    } else {
+      _coupon = null;
+      input.classList.remove('applied');
+      msg.textContent = data.error;
+      msg.className   = 'coupon-msg err show';
+      btn.textContent = 'Aplicar';
+      btn.disabled    = false;
+    }
+  } catch {
+    msg.textContent = 'Error de conexión. Inténtalo de nuevo.';
+    msg.className   = 'coupon-msg err show';
+    btn.textContent = 'Aplicar';
+    btn.disabled    = false;
+  }
+}
+
+async function confirmOrder() {
+  const btn = document.getElementById('confirmBtn');
+  btn.textContent = 'Procesando...';
+  btn.disabled = true;
+  try {
+    const customer = { ..._customerData, ..._shippingData };
+    if (_coupon) customer.coupon_code = _coupon.code;
+    const items = cart.map(c => ({
+      product_id: c.id,
+      name:       c.name,
+      price:      c.price,
+      quantity:   c.qty,
+      image:      c.img,
+    }));
+    const res  = await fetch(`${API}/orders/create-checkout`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ customer, items }),
+    });
+    const data = await res.json();
+    if (data.ok && data.url) {
+      // Redirigir a Stripe Checkout (pago real)
+      window.location.href = data.url;
+    } else {
+      throw new Error(data.error || 'Error al procesar el pago');
+    }
+  } catch (err) {
+    showToast('Error: ' + err.message);
+    btn.textContent = 'Confirmar pago';
+    btn.disabled = false;
+  }
+}
+
+/* Detectar si volvemos de Stripe con pedido ok */
+function checkReturnFromStripe() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('pedido') === 'ok') {
+    const num = params.get('order') || '';
+    document.getElementById('orderNum').textContent = num;
+    document.getElementById('checkoutModal').classList.add('open');
+    document.getElementById('successScreen').classList.add('show');
+    ['s1','s2','s3'].forEach(i => { const el=document.getElementById(i); if(el) el.style.display='none'; });
+    document.body.style.overflow = 'hidden';
+    cart = []; updateCart();
+    showToast('✓ Pedido confirmado · ' + num);
+    history.replaceState({}, '', '/');
+  } else if (params.get('pedido') === 'cancelado') {
+    showToast('Pago cancelado. Tu cesta sigue guardada.');
+    history.replaceState({}, '', '/');
+  }
+}
+
+/* ─── NEWSLETTER ─── */
+async function subscribeNL() {
+  const input = document.getElementById('emailInput');
+  const v = input.value.trim();
+  if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+    input.classList.add('error');
+    showToast('Introduce un email válido');
+    return;
+  }
+  input.classList.remove('error');
+  try {
+    const res  = await fetch(`${API}/newsletter`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ email: v }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      input.value = '';
+      const suc = document.getElementById('nlSuccess');
+      suc.style.display = 'block';
+      setTimeout(() => suc.style.display='none', 5000);
+      showToast('✓ Suscripción confirmada');
+    } else {
+      showToast('Error: ' + (data.error || 'Inténtalo de nuevo'));
+    }
+  } catch {
+    showToast('Sin conexión. Inténtalo de nuevo.');
+  }
+}
+
+/* ─── TOAST ─── */
+let tT;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(tT);
+  tT = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ─── COOKIE BANNER (RGPD) ─── */
+function initCookies() {
+  if (!localStorage.getItem('arena_cookies')) {
+    setTimeout(() => document.getElementById('cookieBar').classList.add('show'), 1200);
+  }
+}
+function acceptCookies() {
+  localStorage.setItem('arena_cookies', 'all');
+  document.getElementById('cookieBar').classList.remove('show');
+  showToast('Cookies aceptadas');
+}
+function rejectCookies() {
+  localStorage.setItem('arena_cookies', 'essential');
+  document.getElementById('cookieBar').classList.remove('show');
+}
+
+/* ─── ANIMACIONES SCROLL ─── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ─── ESC KEY CLOSE ─── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeCart();
+    closeCheckout();
+    closeMobileMenu();
+  }
+});
+
+/* ─── INIT ─── */
+loadProducts().then(() => loadAllReviews());   // Carga productos y reseñas
+updateCart();
+initCookies();
+checkReturnFromStripe(); // Comprueba si volvemos de Stripe
+</script>
+</body>
+</html>

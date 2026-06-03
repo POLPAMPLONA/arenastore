@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deja tu reseña — ARENA Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0E0C;--stone:#6B6B60;--bone:#F2EDE4;--cream:#FAF8F4;--sand:#E8DFD0;--tc:#C4633A;--gold:#B8975A;--border:rgba(14,14,12,0.1);--bmd:rgba(14,14,12,0.18);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;}
+.header{background:var(--ink);padding:1.5rem 2rem;text-align:center;}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.8rem;letter-spacing:.3em;color:white;font-weight:300;text-decoration:none;display:inline-block;}
+.brand em{font-style:italic;color:var(--tc);}
+.wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 1rem;}
+.box{background:white;border:1px solid var(--border);width:100%;max-width:480px;padding:2.5rem;}
+.product-preview{display:flex;gap:1.2rem;align-items:center;padding:1rem;background:var(--bone);margin-bottom:2rem;}
+.product-img{width:64px;height:84px;object-fit:cover;flex-shrink:0;background:var(--sand);}
+.product-name{font-size:.88rem;font-weight:500;line-height:1.4;}
+.product-tag{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tc);margin-bottom:.3rem;}
+h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:.4rem;}
+.subtitle{font-size:.82rem;color:var(--stone);margin-bottom:2rem;line-height:1.6;}
+
+/* Estrellas */
+.stars-wrap{margin-bottom:1.5rem;}
+.stars-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);display:block;margin-bottom:.6rem;font-weight:500;}
+.stars{display:flex;gap:.3rem;flex-direction:row-reverse;justify-content:flex-end;}
+.stars input{display:none;}
+.stars label{font-size:2.2rem;color:#ddd;cursor:pointer;transition:color .15s;line-height:1;}
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label{color:var(--gold);}
+.star-text{font-size:.75rem;color:var(--stone);margin-top:.4rem;display:block;min-height:1.2em;}
+
+.fgrp{margin-bottom:1.2rem;}
+.fgrp label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:500;display:block;margin-bottom:.4rem;}
+.fgrp input,.fgrp textarea{width:100%;font-family:'Outfit',sans-serif;font-size:.88rem;padding:.75rem .9rem;border:1px solid var(--bmd);background:white;color:var(--ink);outline:none;transition:border-color .2s;resize:vertical;}
+.fgrp input:focus,.fgrp textarea:focus{border-color:var(--tc);}
+.fgrp.optional label::after{content:' (opcional)';color:var(--stone);font-weight:300;text-transform:none;letter-spacing:0;font-size:.65rem;}
+.char-count{font-size:.68rem;color:var(--stone);text-align:right;margin-top:.2rem;}
+.submit-btn{width:100%;background:var(--ink);color:white;border:none;font-family:'Outfit',sans-serif;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;padding:1rem;cursor:pointer;transition:background .2s;margin-top:.5rem;}
+.submit-btn:hover{background:var(--tc);}
+.submit-btn:disabled{opacity:.5;pointer-events:none;}
+.err{color:#C62828;font-size:.75rem;margin-top:.3rem;display:none;}
+
+/* Estados */
+.state{text-align:center;padding:3rem 2rem;display:none;}
+.state.show{display:block;}
+.state-icon{font-size:3rem;display:block;margin-bottom:1rem;}
+.state h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;margin-bottom:.8rem;}
+.state p{color:var(--stone);font-size:.88rem;line-height:1.7;margin-bottom:1.5rem;}
+.back-link{display:inline-block;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--tc);text-decoration:none;border-bottom:1px solid var(--tc);padding-bottom:1px;}
+
+/* Loading */
+.loading{text-align:center;padding:3rem;}
+.spinner{display:inline-block;width:28px;height:28px;border:2px solid var(--border);border-top-color:var(--tc);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+footer{background:var(--ink);color:rgba(255,255,255,.3);text-align:center;padding:1.2rem;font-size:.72rem;}
+footer a{color:var(--gold);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="brand" href="/">AR<em>E</em>NA</a>
+</div>
+
+<div class="wrap">
+  <div class="box">
+
+    <!-- Loading -->
+    <div class="loading" id="stateLoading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Error -->
+    <div class="state" id="stateError">
+      <span class="state-icon">😕</span>
+      <h2>Enlace no válido</h2>
+      <p id="errorMsg">Este enlace ha caducado o ya ha sido utilizado.</p>
+      <a class="back-link" href="/">Volver a la tienda</a>
+    </div>
+
+    <!-- Formulario -->
+    <div id="stateForm" style="display:none">
+      <div class="product-preview" id="productPreview"></div>
+      <h2>¿Qué te pareció?</h2>
+      <p class="subtitle">Tu opinión ayuda a otros compradores y nos ayuda a mejorar. Solo te llevará un minuto.</p>
+
+      <div class="stars-wrap">
+        <span class="stars-label">Tu valoración *</span>
+        <div class="stars">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5" title="Excelente">★</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="Muy bueno">★</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="Normal">★</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="Malo">★</label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="Muy malo">★</label>
+        </div>
+        <span class="star-text" id="starText"></span>
+        <span class="err" id="errRating">Por favor selecciona una valoración</span>
+      </div>
+
+      <div class="fgrp optional">
+        <label for="reviewTitle">Título de tu reseña</label>
+        <input type="text" id="reviewTitle" placeholder="Ej: Muy buena calidad" maxlength="80">
+      </div>
+
+      <div class="fgrp optional">
+        <label for="reviewBody">Tu comentario</label>
+        <textarea id="reviewBody" rows="4" placeholder="Cuéntanos qué te pareció el producto, la calidad, si lo recomendarías..." maxlength="600" oninput="updateCharCount()"></textarea>
+        <div class="char-count"><span id="charCount">0</span>/600</div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitReview()">Publicar mi reseña</button>
+    </div>
+
+    <!-- Éxito -->
+    <div class="state" id="stateSuccess">
+      <span class="state-icon">⭐</span>
+      <h2>¡Gracias por tu reseña!</h2>
+      <p>La revisaremos y la publicaremos en breve. Tu opinión es muy importante para nosotros y para otros compradores.</p>
+      <a class="back-link" href="/">Volver a la tienda</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © <span id="yr"></span> ARENA Store · <a href="/">arenastore.es</a>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const starLabels = {5:'Excelente',4:'Muy bueno',3:'Normal',2:'Malo',1:'Muy malo'};
+document.querySelectorAll('.stars input').forEach(input => {
+  input.addEventListener('change', () => {
+    document.getElementById('starText').textContent = starLabels[input.value] || '';
+  });
+});
+
+function updateCharCount() {
+  document.getElementById('charCount').textContent = document.getElementById('reviewBody').value.length;
+}
+
+let reviewToken = '';
+
+async function init() {
+  const params = new URLSearchParams(window.location.search);
+  reviewToken  = params.get('token');
+
+  if (!reviewToken) {
+    showError('Enlace no válido. Comprueba el email que recibiste.');
+    return;
+  }
+
+  try {
+    const res  = await fetch(`/api/reviews/form?token=${reviewToken}`);
+    const data = await res.json();
+
+    if (!data.ok) {
+      showError(data.error);
+      return;
+    }
+
+    // Mostrar producto
+    document.getElementById('productPreview').innerHTML = `
+      ${data.image_url ? `<img class="product-img" src="${data.image_url}" alt="${data.product_name}">` : ''}
+      <div>
+        <div class="product-tag">Tu compra</div>
+        <div class="product-name">${data.product_name}</div>
+      </div>`;
+
+    document.getElementById('stateLoading').style.display = 'none';
+    document.getElementById('stateForm').style.display = 'block';
+
+  } catch {
+    showError('Error de conexión. Inténtalo de nuevo.');
+  }
+}
+
+function showError(msg) {
+  document.getElementById('errorMsg').textContent = msg;
+  document.getElementById('stateLoading').style.display = 'none';
+  document.getElementById('stateError').classList.add('show');
+}
+
+async function submitReview() {
+  const rating = document.querySelector('.stars input:checked')?.value;
+  const title  = document.getElementById('reviewTitle').value.trim();
+  const body   = document.getElementById('reviewBody').value.trim();
+
+  if (!rating) {
+    document.getElementById('errRating').style.display = 'block';
+    return;
+  }
+  document.getElementById('errRating').style.display = 'none';
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Enviando...';
+  btn.disabled    = true;
+
+  try {
+    const res  = await fetch('/api/reviews', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ token: reviewToken, rating: parseInt(rating), title, body }),
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      document.getElementById('stateForm').style.display    = 'none';
+      document.getElementById('stateSuccess').classList.add('show');
+    } else {
+      alert(data.error || 'Error al enviar la reseña');
+      btn.textContent = 'Publicar mi reseña';
+      btn.disabled    = false;
+    }
+  } catch {
+    alert('Error de conexión. Inténtalo de nuevo.');
+    btn.textContent = 'Publicar mi reseña';
+    btn.disabled    = false;
+  }
+}
+
+init();
+</script>
+</body>
+</html>
